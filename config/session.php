@@ -5,7 +5,7 @@ require_once __DIR__ . '/database.php';
 session_start([
     'cookie_lifetime' => 0,
     'cookie_httponly' => true,
-    'cookie_secure'   => true,   // remove if not using HTTPS locally
+    'cookie_secure'   => false,   // remove if not using HTTPS locally
     'cookie_samesite' => 'Strict',
     'use_strict_mode' => true,
 ]);
@@ -28,7 +28,7 @@ function currentUser(): ?array
     if (!isLoggedIn()) {
         return null;
     }
-    $stmt = db()->prepare("SELECT id, username FROM users WHERE id = ?");
+    $stmt = db()->prepare("SELECT user_id, username FROM users WHERE user_id = ?");
     $stmt->execute([$_SESSION['user_id']]);
     return $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
 }
